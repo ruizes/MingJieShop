@@ -1,9 +1,12 @@
 package com.mingjie.service;
 
 import com.mingjie.dao.UserDao;
+import com.mingjie.domain.Address;
 import com.mingjie.domain.User;
 
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * @Author:Liweijian
@@ -61,5 +64,75 @@ public class UserService {
         }
 
         return user;
+    }
+
+    // 添加收货地址
+    public boolean addAddress(Address address) {
+        UserDao dao = new UserDao();
+        try {
+            dao.addAddress(address);
+            return true;
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+
+    // 根据用户id查询收货地址
+    public List<Address> findAddressesByUid(String uid) {
+        UserDao dao = new UserDao();
+        try {
+            return dao.findAddressesByUid(uid);
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return new ArrayList<>();
+        }
+    }
+
+    // 根据地址id查询收货地址
+    public Address findAddressByAid(String aid) {
+        UserDao dao = new UserDao();
+        try {
+            return dao.findAddressByAid(aid);
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return null;
+        }
+    }
+
+    // 更新收货地址
+    public boolean updateAddress(Address address) {
+        UserDao dao = new UserDao();
+        try {
+            dao.updateAddress(address);
+            return true;
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+
+    // 删除收货地址
+    public boolean deleteAddress(String aid) {
+        UserDao dao = new UserDao();
+        try {
+            dao.deleteAddress(aid);
+            return true;
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+
+    // 设置默认收货地址
+    public boolean setDefaultAddress(String aid, String uid) {
+        UserDao dao = new UserDao();
+        try {
+            dao.setDefaultAddress(aid, uid);
+            return true;
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return false;
+        }
     }
 }

@@ -149,6 +149,60 @@ public class ProductServlet extends BaseServlet {
         response.getWriter().write(json);
     }
 
+    //商品搜索功能
+    public void searchProducts(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+        //获取搜索参数
+        String keyword = request.getParameter("keyword");
+        String cid = request.getParameter("cid");
+        String minPriceStr = request.getParameter("minPrice");
+        String maxPriceStr = request.getParameter("maxPrice");
+        String currentPageStr = request.getParameter("currentPage");
+
+        //处理分页参数
+        int currentPage = 1;
+        if (currentPageStr != null && !currentPageStr.isEmpty()) {
+            try {
+                currentPage = Integer.parseInt(currentPageStr);
+            } catch (NumberFormatException e) {
+                currentPage = 1;
+            }
+        }
+        int currentCount = 12;
+
+        //处理价格参数
+        double minPrice = 0.0;
+        if (minPriceStr != null && !minPriceStr.isEmpty()) {
+            try {
+                minPrice = Double.parseDouble(minPriceStr);
+            } catch (NumberFormatException e) {
+                minPrice = 0.0;
+            }
+        }
+
+        double maxPrice = 0.0;
+        if (maxPriceStr != null && !maxPriceStr.isEmpty()) {
+            try {
+                maxPrice = Double.parseDouble(maxPriceStr);
+            } catch (NumberFormatException e) {
+                maxPrice = 0.0;
+            }
+        }
+
+        //调用service层进行搜索
+        ProductService service = new ProductService();
+        PageBean<Product> pageBean = service.searchProducts(keyword, cid, minPrice, maxPrice, currentPage, currentCount);
+
+        //将搜索结果存入request域
+        request.setAttribute("pageBean", pageBean);
+        request.setAttribute("keyword", keyword);
+        request.setAttribute("cid", cid);
+        request.setAttribute("minPrice", minPrice);
+        request.setAttribute("maxPrice", maxPrice);
+
+        //转发到商品列表页面
+        request.getRequestDispatcher("/lwj-product_list.jsp").forward(request, response);
+    }
+
     //首页
     public void index(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         ProductService service = new ProductService();

@@ -12,6 +12,7 @@ import org.apache.commons.dbutils.handlers.ScalarHandler;
 
 import java.sql.Connection;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -132,5 +133,77 @@ public class ProductDao {
 
         runner.update(conn,sql,pid);
 
+    }
+
+    // 商品搜索功能：支持关键词模糊查询、分类筛选及价格区间过滤
+    public List<Product> findProductsBySearchParams(String keyword, String cid, double minPrice, double maxPrice, int index, int currentCount) throws SQLException {
+        QueryRunner runner = new QueryRunner(DataSourceUtils.getDataSource());
+        StringBuilder sql = new StringBuilder("select * from product where 1=1");
+
+        // 添加参数列表
+        List<Object> params = new ArrayList<>();
+
+        // 关键词模糊查询
+        if (keyword != null && !keyword.trim().isEmpty()) {
+            sql.append(" and pname like ?");
+            params.add("%" + keyword.trim() + "%");
+        }
+
+        // 分类筛选
+        if (cid != null && !cid.trim().isEmpty()) {
+            sql.append(" and cid = ?");
+            params.add(cid.trim());
+        }
+
+        // 价格区间过滤
+        if (minPrice > 0) {
+            sql.append(" and shop_price >= ?");
+            params.add(minPrice);
+        }
+        if (maxPrice > 0) {
+            sql.append(" and shop_price <= ?");
+            params.add(maxPrice);
+        }
+
+        // 添加分页
+        sql.append(" limit ?, ?");
+        params.add(index);
+        params.add(currentCount);
+
+        return runner.query(sql.toString(), new BeanListHandler<>(Product.class), params.toArray());
+    }
+
+    // 获取搜索结果总数
+    public int getSearchCount(String keyword, String cid, double minPrice, double maxPrice) throws SQLException {
+        QueryRunner runner = new QueryRunner(DataSourceUtils.getDataSource());
+        StringBuilder sql = new StringBuilder("select count(*) from product where 1=1");
+
+        // 添加参数列表
+        List<Object> params = new ArrayList<>();
+
+        // 关键词模糊查询
+        if (keyword != null && !keyword.trim().isEmpty()) {
+            sql.append(" and pname like ?");
+            params.add("%" + keyword.trim() + "%");
+        }
+
+        // 分类筛选
+        if (cid != null && !cid.trim().isEmpty()) {
+            sql.append(" and cid = ?");
+            params.add(cid.trim());
+        }
+
+        // 价格区间过滤
+        if (minPrice > 0) {
+            sql.append(" and shop_price >= ?");
+            params.add(minPrice);
+        }
+        if (maxPrice > 0) {
+            sql.append(" and shop_price <= ?");
+            params.add(maxPrice);
+        }
+
+        Long row = (Long) runner.query(sql.toString(), new ScalarHandler(), params.toArray());
+        return row.intValue();
     }
 }
