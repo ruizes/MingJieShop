@@ -34,11 +34,31 @@
 
 
 <div class="row" style="width: 1210px; margin: 0 auto;">
-<%--    <div class="col-md-12">--%>
-<%--        <ol class="breadcrumb">--%>
-<%--            <li><a href="#">首页</a></li>--%>
-<%--        </ol>--%>
-<%--    </div>--%>
+    <!-- 搜索表单 -->
+    <div class="col-md-12" style="margin-bottom: 20px;">
+        <form action="${pageContext.request.contextPath}/product?method=searchProducts" method="get" class="form-inline">
+            <div class="form-group">
+                <label for="keyword">关键词:</label>
+                <input type="text" class="form-control" id="keyword" name="keyword" value="${keyword}" placeholder="请输入商品名称">
+            </div>
+            <div class="form-group">
+                <label for="cid">分类:</label>
+                <select class="form-control" id="cid" name="cid">
+                    <option value="">所有分类</option>
+                    <option value="1" ${cid == '1' ? 'selected' : ''}>分类1</option>
+                    <option value="2" ${cid == '2' ? 'selected' : ''}>分类2</option>
+                    <option value="3" ${cid == '3' ? 'selected' : ''}>分类3</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="minPrice">价格区间:</label>
+                <input type="number" class="form-control" id="minPrice" name="minPrice" value="${minPrice}" placeholder="最低价">
+                <span>-</span>
+                <input type="number" class="form-control" id="maxPrice" name="maxPrice" value="${maxPrice}" placeholder="最高价">
+            </div>
+            <button type="submit" class="btn btn-primary">搜索</button>
+        </form>
+    </div>
 
     <c:forEach items="${pageBean.list}" var="pro">
         <div class="col-md-2" style="height: 250px;">
@@ -76,7 +96,7 @@
           </c:if>
           <c:if test="${pageBean.currentPage != 1}">
               <li>
-                  <a href="${pageContext.request.contextPath}product?method=productByCid&cid=${cid}&currentPage=${pageBean.currentPage-1 }" aria-label="Previous">
+                  <a href="${pageContext.request.contextPath}/product?method=searchProducts&keyword=${keyword}&cid=${cid}&minPrice=${minPrice}&maxPrice=${maxPrice}&currentPage=${pageBean.currentPage-1 }" aria-label="Previous">
                     <span aria-hidden="true">&laquo;</span>
                   </a>
               </li>
@@ -90,7 +110,7 @@
                 <li class="active"><a href="javascript:void(0);">${page }</a></li>
             </c:if>
             <c:if test="${page!=pageBean.currentPage }">
-                <li><a href="${pageContext.request.contextPath}/product?method=productByCid&cid=${cid}&currentPage=${page }">${page }</a></li>
+                <li><a href="${pageContext.request.contextPath}/product?method=searchProducts&keyword=${keyword}&cid=${cid}&minPrice=${minPrice}&maxPrice=${maxPrice}&currentPage=${page }">${page }</a></li>
             </c:if>
         </c:forEach>
 
@@ -100,7 +120,7 @@
           </c:if>
           <c:if test="${pageBean.currentPage != pageBean.totalPage}">
               <li>
-                  <a href="${pageContext.request.contextPath}/product?method=productByCid&cid=${cid}&currentPage=${pageBean.currentPage+1 }" aria-label="Next">
+                  <a href="${pageContext.request.contextPath}/product?method=searchProducts&keyword=${keyword}&cid=${cid}&minPrice=${minPrice}&maxPrice=${maxPrice}&currentPage=${pageBean.currentPage+1 }" aria-label="Next">
                       <span aria-hidden="true">&raquo;</span>
                   </a>
               </li>

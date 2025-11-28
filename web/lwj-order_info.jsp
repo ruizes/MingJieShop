@@ -81,23 +81,20 @@ body {
                 <%--提交的订单--%>
                 <input type="hidden" name="oid" value="${order.oid}">
 				<div class="form-group">
-					<label for="address" class="col-sm-1 control-label">地址</label>
+					<label for="addressId" class="col-sm-1 control-label">收货地址</label>
 					<div class="col-sm-5">
-						<input type="text" class="form-control" id="address" name="address" placeholder="请输入收货地址">
+						<select class="form-control" id="addressId" name="addressId">
+							<option value="">请选择收货地址</option>
+							<c:forEach items="${addressList}" var="address">
+								<option value="${address.aid}">${address.name} - ${address.telephone} - ${address.address}</option>
+							</c:forEach>
+						</select>
 					</div>
 				</div>
 				<div class="form-group">
-					<label for="inputPassword3" class="col-sm-1 control-label">收货人</label>
-					<div class="col-sm-5">
-						<input type="text" class="form-control" id="inputPassword3" name="name"
-							value="${user.username}" placeholder="请输收货人">
-					</div>
-				</div>
-				<div class="form-group">
-					<label for="confirmpwd" class="col-sm-1 control-label">电话</label>
-					<div class="col-sm-5">
-						<input type="text" class="form-control" id="confirmpwd" name="telephone"
-							placeholder="请输入联系方式">
+					<div class="col-sm-offset-1 col-sm-5">
+						<a href="${pageContext.request.contextPath}/user?method=addAddress" class="btn btn-link">添加新地址</a>
+						<a href="${pageContext.request.contextPath}/user?method=showAddressList" class="btn btn-link">管理地址</a>
 					</div>
 				</div>
 

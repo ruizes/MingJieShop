@@ -1,9 +1,11 @@
 package com.mingjie.web.servlet;
 
+import com.mingjie.domain.Address;
 import com.mingjie.domain.User;
 import com.mingjie.service.UserService;
 import com.mingjie.utils.CommonsUtils;
 import com.mingjie.utils.MailUtils;
+import java.util.List;
 import org.apache.commons.beanutils.BeanUtils;
 import org.apache.commons.beanutils.ConvertUtils;
 import org.apache.commons.beanutils.Converter;
@@ -181,6 +183,155 @@ public class UserServlet extends BaseServlet {
         }
 
 
+    }
+
+    // 显示收货地址列表
+    public void showAddressList(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+        HttpSession session = request.getSession();
+        User user = (User) session.getAttribute("user");
+        if (user == null) {
+            response.sendRedirect(request.getContextPath() + "/lwj-login.jsp");
+            return;
+        }
+
+        UserService service = new UserService();
+        List<Address> addressList = service.findAddressesByUid(user.getUid());
+        request.setAttribute("addressList", addressList);
+        request.getRequestDispatcher("/lwj-address_list.jsp").forward(request, response);
+    }
+
+    // 添加收货地址
+    public void addAddress(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+        HttpSession session = request.getSession();
+        User user = (User) session.getAttribute("user");
+        if (user == null) {
+            response.sendRedirect(request.getContextPath() + "/lwj-login.jsp");
+            return;
+        }
+
+        // 封装地址参数
+        Map<String, String[]> map = request.getParameterMap();
+        Address address = new Address();
+        try {
+            BeanUtils.populate(address, map);
+        } catch (IllegalAccessException | InvocationTargetException e) {
+            e.printStackTrace();
+        }
+
+        // 设置地址ID和用户ID
+        address.setAid(CommonsUtils.getUUID());
+        address.setUid(user.getUid());
+        // 如果是默认地址，设置isDefault为1，否则为0
+        if ("on".equals(request.getParameter("isDefault"))) {
+            address.setIsDefault(1);
+        } else {
+            address.setIsDefault(0);
+        }
+
+        UserService service = new UserService();
+        boolean isSuccess = service.addAddress(address);
+        if (isSuccess) {
+            response.sendRedirect(request.getContextPath() + "/user?method=showAddressList");
+        } else {
+            request.setAttribute("error", "添加地址失败，请稍后重试");
+            request.getRequestDispatcher("/lwj-address_list.jsp").forward(request, response);
+        }
+    }
+
+    // 编辑收货地址
+    public void editAddress(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+        HttpSession session = request.getSession();
+        User user = (User) session.getAttribute("user");
+        if (user == null) {
+            response.sendRedirect(request.getContextPath() + "/lwj-login.jsp");
+            return;
+        }
+
+        String aid = request.getParameter("aid");
+        UserService service = new UserService();
+        Address address = service.findAddressByAid(aid);
+        request.setAttribute("address", address);
+        request.getRequestDispatcher("/lwj-address_edit.jsp").forward(request, response);
+    }
+
+    // 更新收货地址
+    public void updateAddress(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+        HttpSession session = request.getSession();
+        User user = (User) session.getAttribute("user");
+        if (user == null) {
+            response.sendRedirect(request.getContextPath() + "/lwj-login.jsp");
+            return;
+        }
+
+        // 封装地址参数
+        Map<String, String[]> map = request.getParameterMap();
+        Address address = new Address();
+        try {
+            BeanUtils.populate(address, map);
+        } catch (IllegalAccessException | InvocationTargetException e) {
+            e.printStackTrace();
+        }
+
+        // 如果是默认地址，设置isDefault为1，否则为0
+        if ("on".equals(request.getParameter("isDefault"))) {
+            address.setIsDefault(1);
+        } else {
+            address.setIsDefault(0);
+        }
+
+        UserService service = new UserService();
+        boolean isSuccess = service.updateAddress(address);
+        if (isSuccess) {
+            response.sendRedirect(request.getContextPath() + "/user?method=showAddressList");
+        } else {
+            request.setAttribute("error", "更新地址失败，请稍后重试");
+            request.getRequestDispatcher("/lwj-address_edit.jsp").forward(request, response);
+        }
+    }
+
+    // 删除收货地址
+    public void deleteAddress(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+        HttpSession session = request.getSession();
+        User user = (User) session.getAttribute("user");
+        if (user == null) {
+            response.sendRedirect(request.getContextPath() + "/lwj-login.jsp");
+            return;
+        }
+
+        String aid = request.getParameter("aid");
+        UserService service = new UserService();
+        boolean isSuccess = service.deleteAddress(aid);
+        response.sendRedirect(request.getContextPath() + "/user?method=showAddressList");
+    }
+
+    // 设置默认收货地址
+    public void setDefaultAddress(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+        HttpSession session = request.getSession();
+        User user = (User) session.getAttribute("user");
+        if (user == null) {
+            response.sendRedirect(request.getContextPath() + "/lwj-login.jsp");
+            return;
+        }
+
+        String aid = request.getParameter("aid");
+        UserService service = new UserService();
+        boolean isSuccess = service.setDefaultAddress(aid, user.getUid());
+        response.sendRedirect(request.getContextPath() + "/user?method=showAddressList");
+    }
+
+    // 下单时选择地址
+    public void selectAddressForOrder(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+        HttpSession session = request.getSession();
+        User user = (User) session.getAttribute("user");
+        if (user == null) {
+            response.sendRedirect(request.getContextPath() + "/lwj-login.jsp");
+            return;
+        }
+
+        UserService service = new UserService();
+        List<Address> addressList = service.findAddressesByUid(user.getUid());
+        request.setAttribute("addressList", addressList);
+        request.getRequestDispatcher("/lwj-order_address.jsp").forward(request, response);
     }
 
 }

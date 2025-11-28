@@ -96,6 +96,43 @@ public class ProductService {
         return product;
     }
 
+    // 商品搜索功能：支持关键词模糊查询、分类筛选及价格区间过滤
+    public PageBean<Product> searchProducts(String keyword, String cid, double minPrice, double maxPrice, int currentPage, int currentCount) {
+        ProductDao dao = new ProductDao();
+        PageBean<Product> pageBean = new PageBean<>();
+
+        //1.封装当前页
+        pageBean.setCurrentPage(currentPage);
+
+        //2.封装每页显示的条数
+        pageBean.setCurrentCount(currentCount);
+
+        //3.封装总条数
+        int totalCount = 0;
+        try {
+            totalCount = dao.getSearchCount(keyword, cid, minPrice, maxPrice);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        pageBean.setTotalCount(totalCount);
+
+        //4.封装总页数
+        int totalPage = (int) Math.ceil(1.0 * totalCount / currentCount);
+        pageBean.setTotalPage(totalPage);
+
+        //5.封装查询的Product
+        List<Product> productList = null;
+        int index = (currentPage - 1) * currentCount;
+        try {
+            productList = dao.findProductsBySearchParams(keyword, cid, minPrice, maxPrice, index, currentCount);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        pageBean.setList(productList);
+
+        return pageBean;
+    }
+
     //提交订单
     public void submitOrder(Order order) {
         /*提交订单需要更新两个表，所以需要事务控制*/
