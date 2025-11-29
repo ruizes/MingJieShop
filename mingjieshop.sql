@@ -179,3 +179,105 @@ CREATE TABLE `user` (
 -- ----------------------------
 INSERT INTO `user` VALUES ('269308652b884ab881fe074991fbe22d', 'admin', 'admin', 'admin', '352642663@qq.com', null, '2020-04-07', 'male', '1', '698d3cd9-03a6-4d5c-b0b3-36295526002a');
 INSERT INTO `user` VALUES ('4ac36feb0c1e40d0bdd5d47044369452', 'liweijian', '123456', '李伟建', '352642663@qq.com', null, '1996-12-19', 'male', '1', '304e6ef5-0110-4005-b1f9-a1d5b9b0d0d2');
+
+-- ----------------------------
+-- Table structure for product_comment
+-- ----------------------------
+DROP TABLE IF EXISTS `product_comment`;
+CREATE TABLE `product_comment` (
+  `cid` varchar(50) NOT NULL,
+  `pid` varchar(50) DEFAULT NULL,
+  `uid` varchar(50) DEFAULT NULL,
+  `content` text DEFAULT NULL,
+  `score` int(11) DEFAULT NULL,
+  `create_time` datetime DEFAULT NULL,
+  `update_time` datetime DEFAULT NULL,
+  PRIMARY KEY (`cid`),
+  KEY `fk_pid` (`pid`),
+  KEY `fk_uid` (`uid`),
+  CONSTRAINT `fk_pid` FOREIGN KEY (`pid`) REFERENCES `product` (`pid`),
+  CONSTRAINT `fk_uid` FOREIGN KEY (`uid`) REFERENCES `user` (`uid`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- ----------------------------
+-- Table structure for comment_image
+-- ----------------------------
+DROP TABLE IF EXISTS `comment_image`;
+CREATE TABLE `comment_image` (
+  `id` varchar(50) NOT NULL,
+  `cid` varchar(50) DEFAULT NULL,
+  `image_url` varchar(200) DEFAULT NULL,
+  `create_time` datetime DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `fk_cid` (`cid`),
+  CONSTRAINT `fk_cid` FOREIGN KEY (`cid`) REFERENCES `product_comment` (`cid`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- ----------------------------
+-- Table structure for comment_like
+-- ----------------------------
+DROP TABLE IF EXISTS `comment_like`;
+CREATE TABLE `comment_like` (
+  `id` varchar(50) NOT NULL,
+  `cid` varchar(50) DEFAULT NULL,
+  `uid` varchar(50) DEFAULT NULL,
+  `create_time` datetime DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `fk_like_cid` (`cid`),
+  KEY `fk_like_uid` (`uid`),
+  CONSTRAINT `fk_like_cid` FOREIGN KEY (`cid`) REFERENCES `product_comment` (`cid`),
+  CONSTRAINT `fk_like_uid` FOREIGN KEY (`uid`) REFERENCES `user` (`uid`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- ----------------------------
+-- Table structure for comment_reply
+-- ----------------------------
+DROP TABLE IF EXISTS `comment_reply`;
+CREATE TABLE `comment_reply` (
+  `rid` varchar(50) NOT NULL,
+  `cid` varchar(50) DEFAULT NULL,
+  `uid` varchar(50) DEFAULT NULL,
+  `content` text DEFAULT NULL,
+  `create_time` datetime DEFAULT NULL,
+  `update_time` datetime DEFAULT NULL,
+  PRIMARY KEY (`rid`),
+  KEY `fk_reply_cid` (`cid`),
+  KEY `fk_reply_uid` (`uid`),
+  CONSTRAINT `fk_reply_cid` FOREIGN KEY (`cid`) REFERENCES `product_comment` (`cid`),
+  CONSTRAINT `fk_reply_uid` FOREIGN KEY (`uid`) REFERENCES `user` (`uid`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- ----------------------------
+-- Table structure for logistics
+-- ----------------------------
+DROP TABLE IF EXISTS `logistics`;
+CREATE TABLE `logistics` (
+  `lid` varchar(50) NOT NULL,
+  `oid` varchar(50) DEFAULT NULL,
+  `logistics_company` varchar(50) DEFAULT NULL,
+  `logistics_no` varchar(50) DEFAULT NULL,
+  `logistics_status` varchar(50) DEFAULT NULL,
+  `logistics_info` text DEFAULT NULL,
+  `create_time` datetime DEFAULT NULL,
+  `update_time` datetime DEFAULT NULL,
+  PRIMARY KEY (`lid`),
+  KEY `fk_oid` (`oid`),
+  CONSTRAINT `fk_oid` FOREIGN KEY (`oid`) REFERENCES `orders` (`oid`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- ----------------------------
+-- Table structure for logistics_push
+-- ----------------------------
+DROP TABLE IF EXISTS `logistics_push`;
+CREATE TABLE `logistics_push` (
+  `pid` varchar(50) NOT NULL,
+  `lid` varchar(50) DEFAULT NULL,
+  `uid` varchar(50) DEFAULT NULL,
+  `push_status` int(11) DEFAULT NULL,
+  `push_time` datetime DEFAULT NULL,
+  PRIMARY KEY (`pid`),
+  KEY `fk_push_lid` (`lid`),
+  KEY `fk_push_uid` (`uid`),
+  CONSTRAINT `fk_push_lid` FOREIGN KEY (`lid`) REFERENCES `logistics` (`lid`),
+  CONSTRAINT `fk_push_uid` FOREIGN KEY (`uid`) REFERENCES `user` (`uid`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;

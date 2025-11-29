@@ -43,6 +43,11 @@ body {
                             <tr class="success">
                                 <th colspan="5">订单编号:${order.oid}<span>&nbsp;&nbsp;${order.state ==0?"未付款":"已付款"}</span></th>
                             </tr>
+                            <tr>
+                                <td colspan="5">
+                                    <a href="${pageContext.request.contextPath}/logistics?method=getLogisticsByOid&oid=${order.oid}">查看物流信息</a>
+                                </td>
+                            </tr>
                             <tr class="warning">
                                 <th>图片</th>
                                 <th>商品</th>

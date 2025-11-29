@@ -41,25 +41,26 @@
                         $("#loading").css("display","none");
 
                         /*[{pimage=products/1/c_0032.jpg, shop_price=6688.0, pname=Apple MacBook Air MJVE2CH/A 13.3英寸, subtotal=6788.0, count=1},
-                        {pimage=products/1/c_0010.jpg, shop_price=2599.0, pname=华为 Ascend Mate7, subtotal=2699.0, count=1}]*/
+                        {pimage=products/1/c_0010.jpg, shop_price=2599.0, pname=华为 Ascend Mate7, subtotal=2699.0, count=1}]
+                        */
                         var content = "<tr id='showTableTitle'>\n" +
-                            "\t\t\t\t\t\t\t<th width='20%'>图片</th>\n" +
-                            "\t\t\t\t\t\t\t<th width='25%'>商品</th>\n" +
-                            "\t\t\t\t\t\t\t<th width='20%'>价格</th>\n" +
-                            "\t\t\t\t\t\t\t<th width='15%'>数量</th>\n" +
-                            "\t\t\t\t\t\t\t<th width='20%'>小计</th>\n" +
-                            "\t\t\t\t\t\t</tr>";
+                            "\t\t\t\t\t<th width='20%'>图片</th>\n" +
+                            "\t\t\t\t\t<th width='25%'>商品</th>\n" +
+                            "\t\t\t\t\t<th width='20%'>价格</th>\n" +
+                            "\t\t\t\t\t<th width='15%'>数量</th>\n" +
+                            "\t\t\t\t\t<th width='20%'>小计</th>\n" +
+                            "\t\t\t\t</tr>";
                         for (var i = 0; i < date.length; i++){
                             content += "<tr style='text-align: center;'>\n" +
-                                "\t\t\t\t\t\t\t<td>\n" +
-                                "\t\t\t\t\t\t\t\t<img src='${pageContext.request.contextPath }/"+date[i].pimage+"' width='70' height='60'>\n" +
-                                "\t\t\t\t\t\t\t</td>\n" +
-                                "\t\t\t\t\t\t\t<td><a target='_blank'>"+date[i].pname+"</a></td>\n" +
-                                "\t\t\t\t\t\t\t<td>￥"+date[i].shop_price+"</td>\n" +
-                                "\t\t\t\t\t\t\t<td>"+date[i].count+"</td>\n" +
-                                "\t\t\t\t\t\t\t<td><span class='subtotal'>￥"+date[i].subtotal+"</span></td>\n" +
-                                "\t\t\t\t\t\t</tr>\n" +
-                                "\t\t\t\t\t\t<tr style='text-align: center;'>\n";
+                                "\t\t\t\t\t<td>\n" +
+                                "\t\t\t\t\t\t<img src='${pageContext.request.contextPath }/"+date[i].pimage+"' width='70' height='60'>\n" +
+                                "\t\t\t\t\t</td>\n" +
+                                "\t\t\t\t\t<td><a target='_blank'>"+date[i].pname+"</a></td>\n" +
+                                "\t\t\t\t\t<td>￥"+date[i].shop_price+"</td>\n" +
+                                "\t\t\t\t\t<td>"+date[i].count+"</td>\n" +
+                                "\t\t\t\t\t<td><span class='subtotal'>￥"+date[i].subtotal+"</span></td>\n" +
+                                "\t\t\t\t</tr>\n" +
+                                "\t\t\t\t<tr style='text-align: center;'>\n";
                         }
                         $("#showDivTab").html(content);
                     },
@@ -104,8 +105,11 @@
 									<td align="center" width="10%">
 										订单状态
 									</td>
-									<td align="center" width="50%">
+									<td align="center" width="15%">
 										订单详情
+									</td>
+									<td align="center" width="35%">
+										物流管理
 									</td>
 								</tr>
 
@@ -136,6 +140,10 @@
                                         <td align="center" style="HEIGHT: 22px">
                                             <input type="button" value="订单详情" class="clickedElement" onclick="findOrderInfoByOid('${order.oid}')"/>
                                         </td>
+                                        <td align="center" style="HEIGHT: 22px">
+                                            <a href="${pageContext.request.contextPath}/logistics?method=getLogisticsByOid&oid=${order.oid}">查看物流</a>&nbsp;&nbsp;
+                                            <a href="${pageContext.request.contextPath}/logistics?method=updateLogistics&oid=${order.oid}">更新物流</a>
+                                        </td>
                                     </tr>
                                 </c:forEach>
 							</table>
@@ -164,7 +172,6 @@
 
         </div>
 		
-		
+	
 	</body>
 </HTML>
-
