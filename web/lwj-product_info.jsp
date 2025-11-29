@@ -82,20 +82,75 @@ body {
 			</div>
 			<div class="clear"></div>
 			<div style="width: 950px; margin: 0 auto;">
-				<div
-					style="background-color: #d3d3d3; width: 930px; padding: 10px 10px; margin: 10px 0 10px 0;">
-					<strong>商品介绍</strong>
-				</div>
-
-				<div>
-					<img
-						src="${pageContext.request.contextPath}/${product.pimage}">
-					<br>
-					<h4>${product.pdesc}</h4>
-				</div>
-
-
+			<div
+				style="background-color: #d3d3d3; width: 930px; padding: 10px 10px; margin: 10px 0 10px 0;">
+				<strong>商品介绍</strong>
 			</div>
+
+			<div>
+				<img
+					src="${pageContext.request.contextPath}/${product.pimage}">
+				<br>
+				<h4>${product.pdesc}</h4>
+			</div>
+
+		</div>
+
+		<div style="width: 950px; margin: 0 auto;">
+			<div
+				style="background-color: #d3d3d3; width: 930px; padding: 10px 10px; margin: 10px 0 10px 0;">
+				<strong>商品评价</strong>
+			</div>
+
+			<div>
+				<!-- 添加评价表单 -->
+				<form action="${pageContext.request.contextPath}/productComment?method=addProductComment" method="post">
+					<input type="hidden" name="pid" value="${product.pid}">
+					<input type="hidden" name="uid" value="${sessionScope.user.uid}">
+					<div class="form-group">
+						<label for="content">评价内容：</label>
+						<textarea name="content" id="content" rows="5" cols="50" required></textarea>
+					</div>
+					<div class="form-group">
+						<label for="score">评分：</label>
+						<input type="number" name="score" id="score" min="1" max="5" required>
+					</div>
+					<button type="submit" class="btn btn-primary">提交评价</button>
+				</form>
+				<br>
+
+				<!-- 评价列表 -->
+				<c:forEach items="${productComments}" var="comment">
+					<div class="comment">
+						<div class="comment-header">
+							<span class="user">${comment.uid}</span>
+							<span class="score">评分：${comment.score}</span>
+							<span class="time">${comment.createTime}</span>
+						</div>
+						<div class="comment-content">
+							${comment.content}
+						</div>
+						<div class="comment-actions">
+							<a href="${pageContext.request.contextPath}/commentLike?method=addCommentLike&cid=${comment.cid}&uid=${sessionScope.user.uid}&pid=${product.pid}">点赞</a>
+							<a href="${pageContext.request.contextPath}/commentReply?method=addCommentReply&cid=${comment.cid}&uid=${sessionScope.user.uid}&pid=${product.pid}">回复</a>
+						</div>
+						<!-- 回复列表 -->
+						<c:forEach items="${commentReplies}" var="reply">
+							<div class="reply">
+								<div class="reply-header">
+									<span class="user">${reply.uid}</span>
+									<span class="time">${reply.createTime}</span>
+								</div>
+								<div class="reply-content">
+									${reply.content}
+								</div>
+							</div>
+						</c:forEach>
+					</div>
+				</c:forEach>
+			</div>
+
+		</div>
 
 		</div>
 	</div>

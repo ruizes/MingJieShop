@@ -137,6 +137,44 @@ body {
 			</form>
 		</div>
 
+		<div style="width: 950px; margin: 0 auto;">
+			<div
+				style="background-color: #d3d3d3; width: 930px; padding: 10px 10px; margin: 10px 0 10px 0;">
+				<strong>物流信息</strong>
+			</div>
+
+			<div>
+				<c:if test="${not empty logistics}">
+					<table border="1">
+						<tr>
+							<th>物流公司</th>
+							<td>${logistics.logisticsCompany}</td>
+						</tr>
+						<tr>
+							<th>物流单号</th>
+							<td>${logistics.logisticsNo}</td>
+						</tr>
+						<tr>
+							<th>物流状态</th>
+							<td>${logistics.logisticsStatus}</td>
+						</tr>
+						<tr>
+							<th>物流信息</th>
+							<td>${logistics.logisticsInfo}</td>
+						</tr>
+						<tr>
+							<th>更新时间</th>
+							<td>${logistics.updateTime}</td>
+						</tr>
+					</table>
+				</c:if>
+				<c:if test="${empty logistics}">
+					<p>暂无物流信息</p>
+				</c:if>
+			</div>
+
+		</div>
+
 	</div>
 
 	<!-- 引入footer.jsp -->

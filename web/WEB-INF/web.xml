@@ -94,4 +94,13 @@
         <servlet-name>AdminProductServlet</servlet-name>
         <url-pattern>/adminProduct</url-pattern>
     </servlet-mapping>
+    
+    <servlet>
+        <servlet-name>LogisticsServlet</servlet-name>
+        <servlet-class>com.mingjie.web.servlet.LogisticsServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>LogisticsServlet</servlet-name>
+        <url-pattern>/logistics</url-pattern>
+    </servlet-mapping>
 </web-app>
